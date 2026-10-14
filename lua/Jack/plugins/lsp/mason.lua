@@ -29,6 +29,7 @@ return {
       "sqlls",
       "omnisharp",
       "fsautocomplete",
+      "gopls",
       "lua_ls",
     }
 
@@ -68,6 +69,10 @@ return {
         -- C# / F#
         "csharpier",
         "fantomas",
+        -- Go
+        "goimports",
+        "gofumpt",
+        "golangci-lint",
         -- Lua
         "stylua",
       },

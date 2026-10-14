@@ -228,6 +228,25 @@ return {
       })
     end
     vim.lsp.enable("fsautocomplete")
+
+    -- 🐹 Go
+    vim.lsp.config("gopls", {
+      settings = {
+        gopls = {
+          completeUnimported = true,
+          gofumpt = true,
+          staticcheck = true,
+          usePlaceholders = true,
+          analyses = {
+            nilness = true,
+            unusedparams = true,
+            unusedwrite = true,
+            useany = true,
+          },
+        },
+      },
+    })
+    vim.lsp.enable("gopls")
     
     -- 🌙 Lua (Neovim configuration files)
     vim.lsp.config("lua_ls", {

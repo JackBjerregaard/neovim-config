@@ -41,6 +41,7 @@ local ok, err = pcall(function()
   vim.fn.writefile({'invalid json'}, manifest)
   check(temp .. "/configured/src/e.js", "javascript", {})
   check(temp .. "/plain/a.py", "python", {{ "pylint" }})
+  check(temp .. "/plain/a.go", "go", {{ "golangcilint" }})
   check(temp .. "/plain/a.txt", "text", {})
 end)
 vim.cmd.cd(original_cwd)
@@ -63,6 +64,10 @@ for _, case in ipairs({
   dofile("lua/Jack/plugins/lsp/mason.lua").config()
   assert(vim.tbl_contains(servers, "clangd") == case[3], "Incorrect clangd platform selection")
   assert(vim.tbl_contains(tools, "cpplint"), "cpplint missing")
+  assert(vim.tbl_contains(servers, "gopls"), "gopls missing")
+  for _, tool in ipairs({ "goimports", "gofumpt", "golangci-lint" }) do
+    assert(vim.tbl_contains(tools, tool), tool .. " missing")
+  end
 end
 vim.uv.os_uname, vim.notify = original_uname, original_notify
-print("Mason: Linux ARM64 skips clangd, Linux x64/macOS ARM64/Windows retain it; cpplint included")
+print("Mason: platform-specific clangd plus C/C++ and Go tools configured")

@@ -17,6 +17,7 @@ return {
       sql = { "sqlfluff" },
       c = { "cpplint" },
       cpp = { "cpplint" },
+      go = { "golangcilint" },
     }
 
     lint.linters.sqlfluff.args = {

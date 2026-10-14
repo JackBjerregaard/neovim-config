@@ -298,6 +298,14 @@ Smooth scrolling automatically falls back to native Vim scrolling in diff/scroll
 
 **File:** `lua/Jack/plugins/lsp/mason.lua`
 
+**Go toolchain:**
+- `gopls` for language intelligence
+- `goimports` followed by `gofumpt` for `<leader>fm`
+- `golangci-lint` for automatic and `<leader>l` linting
+- Tree-sitter parsers for Go source, modules, sums, and workspaces
+
+The Go SDK must be installed separately and available on Neovim's `PATH`.
+
 #### nvim-cmp
 **Purpose:** Autocompletion engine
 **Repository:** hrsh7th/nvim-cmp

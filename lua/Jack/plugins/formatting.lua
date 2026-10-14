@@ -41,6 +41,9 @@ return {
 				-- F#
 				fsharp = { "fantomas" },
 
+				-- Go (organize imports first, then apply stricter gofmt rules)
+				go = { "goimports", "gofumpt" },
+
 				-- Fasto
 				fasto = { "fasto_format" },
 			},

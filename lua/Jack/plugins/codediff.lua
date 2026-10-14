@@ -272,7 +272,7 @@ return {
         local lifecycle = require("codediff.ui.lifecycle")
 
         local function toggle_history_panel()
-          local history_panel = lifecycle.get_explorer(tabpage)
+          local history_panel = lifecycle.get_panel_view(tabpage)
           if history_panel and history_panel.split then
             require("codediff.ui.history").toggle_visibility(history_panel)
 
@@ -291,7 +291,7 @@ return {
 
         set_toggle_keymap()
 
-        local history_panel = lifecycle.get_explorer(tabpage)
+        local history_panel = lifecycle.get_panel_view(tabpage)
         if history_panel and history_panel.on_file_select and not history_panel.__jack_toggle_reapply_patched then
           local on_file_select = history_panel.on_file_select
           history_panel.on_file_select = function(...)

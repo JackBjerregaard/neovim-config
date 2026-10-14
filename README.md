@@ -1,6 +1,6 @@
 # Jack's Neovim config
 
-Lua configuration for web development, Python, C/C++, C#, F#, SQL, and Lua.
+Lua configuration for web development, Python, C/C++, C#, F#, Go, SQL, and Lua.
 Space is the leader key. See the [keybind cheatsheet](KEYBINDS_CHEATSHEET.md)
 and [configuration reference](DOCUMENTATION.md).
 
@@ -15,6 +15,7 @@ Use a recent stable Neovim; Ubuntu 22.04's packaged Neovim 0.6.1 cannot run this
 | Node.js and npm (tested with Node 24) | Web language servers, formatters, linters |
 | Python with working `venv` and pip (tested with Python 3.13) | Python tools and clang-format |
 | .NET SDK (tested with SDK 10) | C#/F# language servers and formatters |
+| Go SDK | Go builds/tests and Mason's Go language tools |
 | Tree-sitter CLI **0.26.1+** | Building the configured syntax parsers |
 | ripgrep (`rg`) and `fd` | Text search and file pickers |
 | Nerd Font | Icons; select it in your terminal |
@@ -22,10 +23,11 @@ Use a recent stable Neovim; Ubuntu 22.04's packaged Neovim 0.6.1 cannot run this
 
 Make these tools available in the PATH inherited by Neovim. On Debian/Ubuntu,
 `python3-venv` provides the missing virtual-environment support. A uv-managed
-Python is another option. Install .NET from Microsoft's instructions for your platform.
+Python is another option. Install .NET and Go from their official instructions for
+your platform.
 
 Optional: `live-server` for `:LiveServerToggle`, `lazygit` for the Git UI, and
-ImageMagick for image previews. Unused Ruby, Perl, Go, or other provider warnings
+ImageMagick for image previews. Unused Ruby, Perl, or other provider warnings
 in `:checkhealth` do not require installing those languages.
 
 ## Install
@@ -108,9 +110,12 @@ Inside Neovim:
 
 Open a source file inside a project and confirm its server attaches; test `gd`
 and `K`, then `Space fm` for formatting. Some servers need project/root markers.
+For Go, open Neovim from a module containing `go.mod`; `gopls` supplies language
+features, `goimports` and `gofumpt` run with `Space fm`, and `golangci-lint` runs
+on buffer entry, save, insert leave, or `Space l`.
 The initial setup verified Lua, Python, C, TypeScript, SQL server attachment,
-all 18 configured parsers, and CodeDiff's native diff engine. C#/F# formatters
-were checked, but project-level C#/F# server behavior still needs a real project.
+the original configured parsers, and CodeDiff's native diff engine. Go and
+project-level C#/F# behavior should be checked with real projects on each machine.
 
 ESLint runs when the buffer has a configuration file in its directory or an
 ancestor, independently of Neovim's current directory. Switching to an
