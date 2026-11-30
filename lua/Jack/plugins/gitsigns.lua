@@ -31,6 +31,7 @@ return {
         gs.blame_line({ full = true })
       end, "Blame line")
       map("n", "<leader>hB", gs.toggle_current_line_blame, "Toggle line blame")
+      map("n", "<leader>hf", gs.blame, "Blame file")
 
       map("n", "<leader>hd", gs.diffthis, "Diff this")
       map("n", "<leader>hD", function()
