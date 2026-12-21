@@ -43,15 +43,8 @@ return {
 
 				-- Go (organize imports first, then apply stricter gofmt rules)
 				go = { "goimports", "gofumpt" },
-
-				-- Fasto
-				fasto = { "fasto_format" },
 			},
 			formatters = {
-				fasto_format = {
-					command = vim.fn.stdpath("config") .. "/bin/fasto-format",
-					stdin = true,
-				},
 				sqlfluff = {
 					args = { "fix", "--dialect", "postgres", "-" },
 					require_cwd = false,

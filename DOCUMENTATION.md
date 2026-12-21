@@ -748,11 +748,6 @@ All servers share the following configuration:
 | **csharpier** | C# |
 | **fantomas** | F# |
 
-#### Fasto
-| Formatter | Languages | Style |
-|-----------|-----------|-------|
-| **fasto-format** | Fasto (`.fo`) | 4-space indentation, 100-column line length |
-
 #### Configuration
 | Formatter | Languages |
 |-----------|-----------|
